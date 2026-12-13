@@ -979,7 +979,7 @@ body.modal-open { overflow: hidden; }
 /* Organization logos on experience entries and project cards */
 .org-logo {
   width: 44px; height: 44px; flex: none;
-  object-fit: contain; padding: 6px;
+  object-fit: contain; padding: 4px;
   background: var(--white); border: 1px solid var(--black);
   filter: grayscale(1);
   transition: filter var(--t-fast);
