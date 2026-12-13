@@ -979,14 +979,14 @@ body.modal-open { overflow: hidden; }
 /* Organization logos on experience entries and project cards */
 .org-logo {
   width: 44px; height: 44px; flex: none;
-  object-fit: contain; padding: 4px;
+  object-fit: contain; padding: 5px;
   background: var(--white); border: 1px solid var(--black);
   filter: grayscale(1);
-  transition: filter var(--t-fast);
+  transition: filter var(--t-fast), transform var(--t-fast);
 }
 .org-logo--fill { padding: 0; }
 .timeline-item:hover .org-logo,
-.project-card:hover .org-logo { filter: none; }
+.project-card:hover .org-logo { filter: none; transform: scale(1.08); }
 .tl-head { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.9rem; }
 .tl-head .tl-org { margin-bottom: 0.2rem; }
 .tl-head .tl-role { margin-bottom: 0; }
