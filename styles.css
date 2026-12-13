@@ -979,12 +979,11 @@ body.modal-open { overflow: hidden; }
 /* Organization logos on experience entries and project cards */
 .org-logo {
   width: 44px; height: 44px; flex: none;
-  object-fit: contain; padding: 5px;
-  background: var(--white); border: 1px solid var(--black);
+  object-fit: contain;
   filter: grayscale(1);
   transition: filter var(--t-fast);
 }
-.org-logo--fill { padding: 0; }
+.org-logo--wide { width: 120px; }
 .timeline-item:hover .org-logo,
 .project-card:hover .org-logo { filter: none; }
 .tl-head { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.9rem; }
