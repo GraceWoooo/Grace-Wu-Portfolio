@@ -975,3 +975,20 @@ body.modal-open { overflow: hidden; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   .js .reveal-up, .js .reveal-fade, .js .reveal-line-inner { opacity: 1; transform: none; }
 }
+
+/* Organization logos on experience entries and project cards */
+.org-logo {
+  width: 44px; height: 44px; flex: none;
+  object-fit: contain; padding: 6px;
+  background: var(--white); border: 1px solid var(--black);
+  filter: grayscale(1);
+  transition: filter var(--t-fast);
+}
+.org-logo--fill { padding: 0; }
+.timeline-item:hover .org-logo,
+.project-card:hover .org-logo { filter: none; }
+.tl-head { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.9rem; }
+.tl-head .tl-org { margin-bottom: 0.2rem; }
+.tl-head .tl-role { margin-bottom: 0; }
+.project-number:has(.org-logo) { display: flex; align-items: center; gap: 0.9rem; }
+@media (hover: none) { .org-logo { filter: none; } }
