@@ -984,6 +984,7 @@ body.modal-open { overflow: hidden; }
   transition: filter var(--t-fast);
 }
 .org-logo--wide { width: 120px; }
+.org-logo--icon { color: var(--black); }
 .timeline-item:hover .org-logo,
 .project-card:hover .org-logo { filter: none; }
 .tl-head { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.9rem; }
