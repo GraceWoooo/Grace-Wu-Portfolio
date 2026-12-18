@@ -1,74 +1,12 @@
 /* =====================================================
    GRACE WU — PORTFOLIO
    Sections in this file:
-     1. Loader
-     2. Scroll reveal
-     3. Custom cursor (desktop only)
+     (Loader, scroll reveal and custom cursor removed Dec 2026)
      4. Nav: scrolled state + current section
      5. Mobile menu
      6. Modal helper (focus trap, Esc, scroll lock)
      7. Email modal (sends through FormSubmit; also used by "Request Deck")
    ===================================================== */
-
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/* ---- 1. LOADER ---- */
-/* Shows "GW" briefly, then reveals the page. It no longer waits for
-   every image to finish downloading. */
-const loader = document.getElementById('loader');
-document.body.style.overflow = 'hidden';
-setTimeout(() => {
-  loader.classList.add('done');
-  document.body.style.overflow = '';
-  initReveal();
-}, reduceMotion ? 0 : 600);
-
-/* ---- 2. SCROLL REVEAL ---- */
-function initReveal() {
-  const revealEls = document.querySelectorAll('.reveal-up, .reveal-fade, .reveal-line');
-
-  // Wrap the hero name lines so they can slide up
-  document.querySelectorAll('.reveal-line').forEach(el => {
-    el.innerHTML = `<span class="reveal-line-inner">${el.innerHTML}</span>`;
-  });
-
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('in-view');
-        obs.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-
-  revealEls.forEach(el => obs.observe(el));
-
-  // Hero elements show straight away
-  requestAnimationFrame(() => {
-    document.querySelectorAll('.hero .reveal-fade, .hero .reveal-line').forEach(el => {
-      el.classList.add('in-view');
-    });
-  });
-}
-
-/* ---- 3. CUSTOM CURSOR (desktop only) ---- */
-const cursorDot = document.getElementById('cursor-dot');
-if (cursorDot && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-  document.addEventListener('mousemove', e => {
-    cursorDot.style.left = e.clientX + 'px';
-    cursorDot.style.top  = e.clientY + 'px';
-    cursorDot.classList.add('visible');
-  }, { passive: true });
-  // Hide it when the mouse leaves the window, so it doesn't sit frozen at the edge
-  document.addEventListener('mouseout', e => {
-    if (!e.relatedTarget) cursorDot.classList.remove('visible');
-  });
-
-  document.querySelectorAll('a, button, summary, .project-card').forEach(el => {
-    el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
-    el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
-  });
-}
 
 /* ---- 4. NAV: SCROLLED STATE + CURRENT SECTION ---- */
 const header   = document.getElementById('header');

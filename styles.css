@@ -235,25 +235,7 @@ body.cursor-hover .cursor-dot { transform: translate(-50%, -50%) scale(1.5); }  
 .nav-link.nav-cta::after { display: none; }
 
 /* ---- REVEAL ---- */
-.js .reveal-up {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.75s var(--ease) var(--delay, 0s),
-              transform 0.75s var(--ease) var(--delay, 0s);
-}
-.reveal-up.in-view { opacity: 1; transform: translateY(0); }
-.js .reveal-fade {
-  opacity: 0;
-  transition: opacity 0.7s var(--ease) var(--delay, 0s);
-}
-.reveal-fade.in-view { opacity: 1; }
-.reveal-line { display: block; overflow: hidden; }
-.js .reveal-line-inner {
-  display: block;
-  transform: translateY(105%);
-  transition: transform 1s var(--ease) calc(var(--i, 0) * 0.12s);
-}
-.reveal-line.in-view .reveal-line-inner { transform: translateY(0); }
+/* Removed Dec 2026: sections no longer fade or slide in on scroll. Everything shows straight away. */
 
 /* ===================== HERO ===================== */
 .hero {
@@ -344,8 +326,9 @@ body.cursor-hover .cursor-dot { transform: translate(-50%, -50%) scale(1.5); }  
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--grey);
-  margin-bottom: 1rem;
+  margin-bottom: 1.4rem;
 }
+.hero-descriptor .nowrap { white-space: nowrap; }
 .descriptor-divider { width: 30px; height: 1px; background: var(--black); flex-shrink: 0; }
 
 .hero-subline {
@@ -639,11 +622,11 @@ body.cursor-hover .cursor-dot { transform: translate(-50%, -50%) scale(1.5); }  
 .pill:hover { background: var(--black); color: var(--white); border-color: var(--black); }
 
 .language-grid { display: flex; flex-direction: column; gap: 0.85rem; }
-.lang-item { display: grid; grid-template-columns: 68px 1fr 48px; align-items: center; gap: 0.7rem; }
+.lang-item { display: grid; grid-template-columns: 80px 1fr; align-items: baseline; gap: 0.7rem; }
 .lang-name { font-size: 0.78rem; color: var(--black); font-weight: 500; }
 .lang-bar { height: 1.5px; background: var(--line); overflow: hidden; }
 .lang-fill { height: 100%; background: var(--black); transition: width 1.4s var(--ease); }
-.lang-level { font-size: 0.6rem; color: var(--grey); letter-spacing: 0.08em; text-align: right; font-weight: 500; }
+.lang-level { font-size: 0.75rem; color: var(--grey); font-weight: 400; }
 
 /* ===================== CONTACT ===================== */
 .contact { background: var(--white); }
@@ -962,12 +945,6 @@ section[id] { scroll-margin-top: 4.5rem; }   /* anchors stop below the fixed nav
 .mail-input { font-size: 1rem; }   /* 16px stops iPhones zooming in on focus */
 body.modal-open { overflow: hidden; }
 
-/* Crosshair cursor: only with a real mouse, and visible on light and dark */
-@media (hover: hover) and (pointer: fine) and (min-width: 769px) {
-  .js body, .js a, .js button, .js summary, .js .btn { cursor: none; }
-  .js .cursor-dot { display: block; mix-blend-mode: difference; opacity: 0; }   /* hidden until the mouse moves */
-  .js .cursor-dot.visible { opacity: 1; }
-}
 
 /* People who ask for less motion get none */
 @media (prefers-reduced-motion: reduce) {
